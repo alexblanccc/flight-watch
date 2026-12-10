@@ -15,12 +15,12 @@ TOKEN = os.environ.get("TRAVELPAYOUTS_TOKEN") or (HERE / "token.txt").read_text(
 TG_TOKEN = os.environ.get("TG_BOT_TOKEN", "")
 TG_CHAT = os.environ.get("TG_CHAT_ID", "")
 
-ORIGIN, DEST = "NHA", "NQZ"
-ORIGIN_NAME, DEST_NAME = "Нячанг", "Астана"
-FROM, TO = date(2026, 11, 10), date(2026, 12, 9)
+ORIGIN, DEST = "NQZ", "NHA"
+ORIGIN_NAME, DEST_NAME = "Астана", "Нячанг"
+FROM, TO = date(2026, 12, 31), date(2027, 1, 30)
 CURRENCY = "kzt"
 PAX = 1
-ALERT_MAX = 100000
+ALERT_MAX = 150000
 DIGEST_EVERY = 50 * 60
 ALERT_REPEATS = 3
 ALERT_GAP = 20
@@ -72,7 +72,7 @@ CITIES = {
 MONTHS = ["января", "февраля", "марта", "апреля", "мая", "июня", "июля",
           "августа", "сентября", "октября", "ноября", "декабря"]
 WEEKDAYS = ["пн", "вт", "ср", "чт", "пт", "сб", "вс"]
-ARRIVAL_TZ = timezone(timedelta(hours=5))
+ARRIVAL_TZ = timezone(timedelta(hours=7))
 
 
 def stops(item):
@@ -157,7 +157,7 @@ def notify(text, repeats=1):
 def mac_notify(text):
     plain = re.sub("<[^>]+>", "", text).replace("\\", "").replace('"', "")
     subprocess.run(["osascript", "-e",
-                    f'display notification "{plain[:180]}" with title "Билеты NHA-NQZ"'])
+                    f'display notification "{plain[:180]}" with title "Билеты NQZ-NHA"'])
 
 
 def alert_message(item):
